@@ -1,3 +1,4 @@
+
 "use client";
 
 import { AppHeader } from '@/components/header';
@@ -26,7 +27,7 @@ const communityCategories = [
     title: "Food & Recipes",
     description: "Share your favorite recipes and delicious food discoveries.",
     icon: <Utensils className="w-8 h-8" />,
-    href: "#",
+    href: "/app/community/food-recipes",
     color: "text-orange-500",
     bgColor: "bg-orange-50"
   },
