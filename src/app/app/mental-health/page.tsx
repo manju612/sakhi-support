@@ -12,6 +12,7 @@ import { Bot, User, Lightbulb, Send, Laugh, Palette, Music } from 'lucide-react'
 import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Image from 'next/image';
+import { generateChatResponse } from '@/ai/flows/generate-chat-response';
 
 const stressBusterSuggestions = [
   "Take 5 deep breaths, in through your nose and out through your mouth.",
@@ -48,16 +49,28 @@ export default function MentalHealthPage() {
   const [suggestion, setSuggestion] = useState("Click the button to get a quick stress-relief tip.");
   const [joke, setJoke] = useState("Click the button for a little laugh!");
   const [comic, setComic] = useState(comics[0]);
+  const [isAiTyping, setIsAiTyping] = useState(false);
 
-  const handleSendMessage = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSendMessage = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (input.trim() === '') return;
+    if (input.trim() === '' || isAiTyping) return;
 
     const userMessage = { from: 'user', text: input };
-    const aiResponse = { from: 'ai', text: "Thank you for sharing. Remember to be kind to yourself." };
-
-    setMessages([...messages, userMessage, aiResponse]);
+    setMessages(prev => [...prev, userMessage]);
     setInput('');
+    setIsAiTyping(true);
+
+    try {
+      const response = await generateChatResponse({ userMessage: input });
+      const aiResponse = { from: 'ai', text: response.response };
+      setMessages(prev => [...prev, aiResponse]);
+    } catch (error) {
+      console.error("Error generating AI response:", error);
+      const errorResponse = { from: 'ai', text: "I'm sorry, I'm having trouble responding right now. Please try again later." };
+      setMessages(prev => [...prev, errorResponse]);
+    } finally {
+      setIsAiTyping(false);
+    }
   };
 
   const getNewSuggestion = () => {
@@ -128,6 +141,16 @@ export default function MentalHealthPage() {
                                 )}
                                 </div>
                             ))}
+                            {isAiTyping && (
+                               <div className="flex items-start gap-3">
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarFallback><Bot /></AvatarFallback>
+                                    </Avatar>
+                                    <div className="rounded-lg px-3 py-2 max-w-xs bg-muted">
+                                        <p className="text-sm">Typing...</p>
+                                    </div>
+                                </div>
+                            )}
                             </div>
                         </ScrollArea>
                         <form onSubmit={handleSendMessage} className="flex items-center gap-2 mt-auto">
@@ -135,8 +158,9 @@ export default function MentalHealthPage() {
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Type your message..."
+                                disabled={isAiTyping}
                             />
-                            <Button type="submit" size="icon">
+                            <Button type="submit" size="icon" disabled={isAiTyping}>
                                 <Send className="w-4 h-4" />
                             </Button>
                         </form>
