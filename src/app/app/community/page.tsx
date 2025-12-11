@@ -19,7 +19,7 @@ const communityCategories = [
     title: "Health Tips",
     description: "Exchange advice on fitness, nutrition, and well-being.",
     icon: <HeartPulse className="w-8 h-8" />,
-    href: "#",
+    href: "/app/community/health-tips",
     color: "text-pink-500",
     bgColor: "bg-pink-50"
   },
