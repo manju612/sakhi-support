@@ -10,7 +10,7 @@ const communityCategories = [
     title: "Funny Chat",
     description: "Share a laugh and brighten your day with jokes and funny stories.",
     icon: <MessageCircle className="w-8 h-8" />,
-    href: "#",
+    href: "/app/community/funny-chat",
     color: "text-amber-500",
     bgColor: "bg-amber-50"
   },
