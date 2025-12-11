@@ -34,7 +34,7 @@ const communityCategories = [
     title: "Relations & Bonds",
     description: "Discuss relationships, friendships, and family connections.",
     icon: <UsersIcon className="w-8 h-8" />,
-    href: "#",
+    href: "/app/community/relations-bonds",
     color: "text-purple-500",
     bgColor: "bg-purple-50"
   },
