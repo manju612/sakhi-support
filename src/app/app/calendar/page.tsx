@@ -58,9 +58,11 @@ export default function CalendarPage() {
     }
   };
 
-  const eventsForSelectedDate = events.filter(
-    event => date && format(event.date, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
-  ).sort((a,b) => a.date.getTime() - b.date.getTime());
+  const eventsForSelectedDate = events
+    .filter(
+      event => date && format(event.date, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
+    )
+    .sort((a, b) => a.id - b.id);
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-gray-50/50">
