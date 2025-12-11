@@ -86,7 +86,7 @@ export default function CalendarPage() {
                   <Calendar
                     mode="single"
                     selected={date}
-                    onSelect={(selectedDate) => setDate(selectedDate)}
+                    onSelect={setDate}
                     className="w-full"
                     modifiers={{
                         hasEvent: events.map(e => e.date)
