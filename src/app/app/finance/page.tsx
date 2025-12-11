@@ -4,14 +4,15 @@
 import { AppHeader } from '@/components/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight } from 'lucide-react';
+import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight, TrendingUp, Store, BookOpen, HeartPulse } from 'lucide-react';
 import Link from 'next/link';
 
 const professionalSkills = [
-  { name: 'Digital Marketing', icon: <Briefcase className="w-5 h-5 text-blue-500" /> },
-  { name: 'Graphic Design', icon: <Palette className="w-5 h-5 text-purple-500" /> },
-  { name: 'Content Writing', icon: <Briefcase className="w-5 h-5 text-green-500" /> },
-  { name: 'Project Management', icon: <Briefcase className="w-5 h-5 text-red-500" /> },
+  { name: 'Business Skills', icon: <Briefcase className="w-5 h-5 text-blue-500" /> },
+  { name: 'Self Development', icon: <TrendingUp className="w-5 h-5 text-purple-500" /> },
+  { name: 'Marketing & Online Business', icon: <Store className="w-5 h-5 text-green-500" /> },
+  { name: 'Teaching & Learning', icon: <BookOpen className="w-5 h-5 text-red-500" /> },
+  { name: 'Health & Wellness', icon: <HeartPulse className="w-5 h-5 text-indigo-500" /> },
 ];
 
 const vocationalSkills = [
@@ -48,7 +49,7 @@ export default function FinancialLearningPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                   {professionalSkills.map((skill) => (
                     <div key={skill.name} className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm">
                       {skill.icon}
