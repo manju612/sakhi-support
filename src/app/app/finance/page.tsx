@@ -8,11 +8,11 @@ import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight, Trending
 import Link from 'next/link';
 
 const professionalSkills = [
-  { name: 'Business Skills', icon: <Briefcase className="w-5 h-5 text-blue-500" /> },
-  { name: 'Self Development', icon: <TrendingUp className="w-5 h-5 text-purple-500" /> },
-  { name: 'Marketing & Online Business', icon: <Store className="w-5 h-5 text-green-500" /> },
-  { name: 'Teaching & Learning', icon: <BookOpen className="w-5 h-5 text-red-500" /> },
-  { name: 'Health & Wellness', icon: <HeartPulse className="w-5 h-5 text-indigo-500" /> },
+  { name: 'Business Skills', icon: <Briefcase className="w-5 h-5 text-blue-500" />, href: "/app/finance/business" },
+  { name: 'Self Development', icon: <TrendingUp className="w-5 h-5 text-purple-500" />, href: "#" },
+  { name: 'Marketing & Online Business', icon: <Store className="w-5 h-5 text-green-500" />, href: "#" },
+  { name: 'Teaching & Learning', icon: <BookOpen className="w-5 h-5 text-red-500" />, href: "#" },
+  { name: 'Health & Wellness', icon: <HeartPulse className="w-5 h-5 text-indigo-500" />, href: "#" },
 ];
 
 const vocationalSkills = [
@@ -51,10 +51,12 @@ export default function FinancialLearningPage() {
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                   {professionalSkills.map((skill) => (
-                    <div key={skill.name} className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm">
-                      {skill.icon}
-                      <p className="mt-2 text-sm font-medium">{skill.name}</p>
-                    </div>
+                    <Link href={skill.href} key={skill.name}>
+                      <div className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm h-full justify-center cursor-pointer hover:shadow-md transition-shadow">
+                        {skill.icon}
+                        <p className="mt-2 text-sm font-medium">{skill.name}</p>
+                      </div>
+                    </Link>
                   ))}
                 </div>
                  <Button asChild>
