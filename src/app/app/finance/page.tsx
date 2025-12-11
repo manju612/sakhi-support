@@ -60,7 +60,7 @@ export default function FinancialLearningPage() {
                   ))}
                 </div>
                  <Button asChild>
-                  <Link href="#">Explore Professional Courses <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/app/finance/professional-courses">Explore Professional Courses <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </div>
