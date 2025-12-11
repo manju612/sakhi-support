@@ -5,6 +5,8 @@ import { Shield, Bot, GraduationCap, HeartPulse, Users, AlertTriangle, BookOpen,
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AppHeader } from '@/components/header';
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 const modules = [
   {
@@ -50,6 +52,8 @@ const modules = [
 ];
 
 export default function SakhiSupportDashboard() {
+  const { toast } = useToast();
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-gray-50/50">
       <AppHeader />
@@ -62,16 +66,37 @@ export default function SakhiSupportDashboard() {
               <CardDescription>Your trusted companion for safety, health, and growth.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col sm:flex-row items-center gap-4">
-               <Button size="lg" className="bg-red-600 hover:bg-red-700 w-full sm:w-auto">
-                <AlertTriangle className="mr-2 h-5 w-5" /> Quick Emergency
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button size="lg" className="bg-red-600 hover:bg-red-700 w-full sm:w-auto">
+                    <AlertTriangle className="mr-2 h-5 w-5" /> Quick Emergency
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Activate SOS?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This will immediately send an alert with your current location to your trusted contacts.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      className="bg-red-600 hover:bg-red-700"
+                      onClick={() => toast({ title: "SOS Activated!", description: "Alerts have been sent to your trusted contacts."})}
+                    >
+                      Confirm SOS
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
               <p className="text-sm text-muted-foreground">Press in case of an emergency to alert your trusted contacts.</p>
             </CardContent>
           </Card>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             {modules.map((module) => (
-              <Link href={module.href} key={module.title}>
+              <Link href={module.href} key={module.title} className="block">
                 <Card className="h-full hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1">
                   <CardHeader className="flex flex-row items-center gap-4">
                     <div className={`p-3 rounded-full ${module.bgColor} ${module.color}`}>

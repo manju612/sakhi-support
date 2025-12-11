@@ -6,13 +6,23 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Shield, Map, UserPlus, Siren, Phone, Share2, Mic, AlertTriangle } from 'lucide-react';
+import { Shield, Map, UserPlus, Siren, Phone, Share2, Mic, AlertTriangle, Trash2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+
+const initialContacts = [
+  { id: 1, name: "Mom", phone: "+91 98765 43210" },
+  { id: 2, name: "Dad", phone: "+91 98765 43211" },
+];
 
 export default function WomenSafetyPage() {
   const { toast } = useToast();
   const [isTracking, setIsTracking] = useState(false);
+  const [contacts, setContacts] = useState(initialContacts);
+  const [newContactName, setNewContactName] = useState('');
+  const [newContactPhone, setNewContactPhone] = useState('');
+  const [isAddContactOpen, setIsAddContactOpen] = useState(false);
 
   const handleStartTracking = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,6 +39,41 @@ export default function WomenSafetyPage() {
       title: "Trip Ended",
       description: "Your trip tracking has been stopped.",
     });
+  };
+
+  const handleAddContact = () => {
+    if (newContactName && newContactPhone) {
+      const newContact = {
+        id: Date.now(),
+        name: newContactName,
+        phone: newContactPhone,
+      };
+      setContacts([...contacts, newContact]);
+      toast({
+        title: "Contact Added",
+        description: `${newContactName} has been added to your trusted contacts.`,
+      });
+      setNewContactName('');
+      setNewContactPhone('');
+      setIsAddContactOpen(false);
+    } else {
+       toast({
+        variant: "destructive",
+        title: "Incomplete Details",
+        description: "Please enter both name and phone number.",
+      });
+    }
+  };
+
+  const handleRemoveContact = (contactId: number) => {
+    const contactToRemove = contacts.find(c => c.id === contactId);
+    setContacts(contacts.filter(c => c.id !== contactId));
+    if(contactToRemove) {
+      toast({
+        title: "Contact Removed",
+        description: `${contactToRemove.name} has been removed from your trusted contacts.`,
+      });
+    }
   };
 
   return (
@@ -95,7 +140,7 @@ export default function WomenSafetyPage() {
                 <div>
                   <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-center">
                     <p className="font-semibold text-blue-800">Tracking in progress...</p>
-                    <p className="text-sm text-muted-foreground mb-4">MysterAI is monitoring your route.</p>
+                    <p className="text-sm text-muted-foreground mb-4">SakhiSupport is monitoring your route.</p>
                      <Button variant="outline" onClick={handleStopTracking}>Stop Trip</Button>
                   </div>
                    <div className="mt-4 flex justify-center">
@@ -128,31 +173,94 @@ export default function WomenSafetyPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"><Phone /></div>
-                    <div>
-                      <p className="font-medium">Mom</p>
-                      <p className="text-sm text-muted-foreground">+91 98765 43210</p>
+                {contacts.length > 0 ? (
+                  contacts.map(contact => (
+                    <div key={contact.id} className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"><Phone /></div>
+                        <div>
+                          <p className="font-medium">{contact.name}</p>
+                          <p className="text-sm text-muted-foreground">{contact.phone}</p>
+                        </div>
+                      </div>
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="ghost" size="icon">
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Remove {contact.name}?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              Are you sure you want to remove this contact? This action cannot be undone.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={() => handleRemoveContact(contact.id)}
+                              className="bg-red-600 hover:bg-red-700"
+                            >
+                              Remove
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
                     </div>
-                  </div>
-                  <Button variant="ghost" size="sm">Remove</Button>
-                </div>
-                <div className="flex items-center justify-between">
-                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"><Phone /></div>
-                    <div>
-                      <p className="font-medium">Dad</p>
-                      <p className="text-sm text-muted-foreground">+91 98765 43211</p>
-                    </div>
-                  </div>
-                  <Button variant="ghost" size="sm">Remove</Button>
-                </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground text-center py-4">No trusted contacts added yet.</p>
+                )}
               </div>
-              <Button variant="outline" className="mt-6 w-full">
-                <UserPlus className="mr-2 h-4 w-4" />
-                Add New Contact
-              </Button>
+              <Dialog open={isAddContactOpen} onOpenChange={setIsAddContactOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="outline" className="mt-6 w-full">
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    Add New Contact
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[425px]">
+                  <DialogHeader>
+                    <DialogTitle>Add New Contact</DialogTitle>
+                    <DialogDescription>
+                      Enter the details of the person you want to add to your trusted contacts.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="name" className="text-right">
+                        Name
+                      </Label>
+                      <Input
+                        id="name"
+                        value={newContactName}
+                        onChange={(e) => setNewContactName(e.target.value)}
+                        className="col-span-3"
+                        placeholder="e.g. Jane Doe"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="phone" className="text-right">
+                        Phone
+                      </Label>
+                      <Input
+                        id="phone"
+                        value={newContactPhone}
+                        onChange={(e) => setNewContactPhone(e.target.value)}
+                        className="col-span-3"
+                        placeholder="+91 98765 43210"
+                      />
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <DialogClose asChild>
+                       <Button type="button" variant="secondary">Cancel</Button>
+                    </DialogClose>
+                    <Button type="button" onClick={handleAddContact}>Save Contact</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </CardContent>
           </Card>
         </div>
