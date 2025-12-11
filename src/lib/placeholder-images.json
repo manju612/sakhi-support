@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "initial-canvas",
+      "description": "A placeholder image for the canvas before any image is generated.",
+      "imageUrl": "https://images.unsplash.com/photo-1764347605834-16be10b253f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYXZlbmRlciUyMGFic3RyYWN0fGVufDB8fHx8MTc2NTQzMzgxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lavender abstract"
+    },
+    {
+      "id": "user-avatar",
+      "description": "A placeholder for the user avatar in the header.",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjUzNDA5MTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }
