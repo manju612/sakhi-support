@@ -3,7 +3,7 @@
 
 import { AppHeader } from '@/components/header';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Droplets, Baby, Sparkles, HeartPulse } from 'lucide-react';
+import { Droplets, Baby, Sparkles, HeartPulse, GlassWater } from 'lucide-react';
 import Link from 'next/link';
 
 const healthCategories = [
@@ -30,6 +30,14 @@ const healthCategories = [
     href: "/app/health/beauty-tips",
     color: "text-purple-500",
     bgColor: "bg-purple-50"
+  },
+   {
+    title: "Water Intake Tracker",
+    description: "Stay hydrated and track your daily water goals.",
+    icon: <GlassWater className="w-8 h-8" />,
+    href: "/app/health/water-tracker",
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-50"
   }
 ];
 
