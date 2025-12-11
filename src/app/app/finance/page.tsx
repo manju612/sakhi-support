@@ -11,7 +11,7 @@ const professionalSkills = [
   { name: 'Business Skills', icon: <Briefcase className="w-5 h-5 text-blue-500" />, href: "/app/finance/business" },
   { name: 'Self Development', icon: <TrendingUp className="w-5 h-5 text-purple-500" />, href: "/app/finance/self-development" },
   { name: 'Marketing & Online Business', icon: <Store className="w-5 h-5 text-green-500" />, href: "/app/finance/marketing" },
-  { name: 'Teaching & Learning', icon: <BookOpen className="w-5 h-5 text-red-500" />, href: "#" },
+  { name: 'Teaching & Learning', icon: <BookOpen className="w-5 h-5 text-red-500" />, href: "/app/finance/teaching" },
   { name: 'Health & Wellness', icon: <HeartPulse className="w-5 h-5 text-indigo-500" />, href: "#" },
 ];
 
