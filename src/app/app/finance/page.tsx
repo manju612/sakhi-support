@@ -18,7 +18,7 @@ const professionalSkills = [
 const vocationalSkills = [
   { name: 'Stitching & Embroidery', icon: <Scissors className="w-5 h-5 text-pink-500" />, href: "/app/finance/stitching" },
   { name: 'Cooking & Baking', icon: <Soup className="w-5 h-5 text-orange-500" />, href: "/app/finance/cooking" },
-  { name: 'Beautician Course', icon: <Palette className="w-5 h-5 text-red-400" />, href: "#" },
+  { name: 'Beautician Course', icon: <Palette className="w-5 h-5 text-red-400" />, href: "/app/finance/beautician" },
   { name: 'Handicrafts', icon: <Briefcase className="w-5 h-5 text-yellow-500" />, href: "#" },
 ];
 
