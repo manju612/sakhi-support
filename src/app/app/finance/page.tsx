@@ -1,0 +1,97 @@
+
+"use client";
+
+import { AppHeader } from '@/components/header';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+
+const professionalSkills = [
+  { name: 'Digital Marketing', icon: <Briefcase className="w-5 h-5 text-blue-500" /> },
+  { name: 'Graphic Design', icon: <Palette className="w-5 h-5 text-purple-500" /> },
+  { name: 'Content Writing', icon: <Briefcase className="w-5 h-5 text-green-500" /> },
+  { name: 'Project Management', icon: <Briefcase className="w-5 h-5 text-red-500" /> },
+];
+
+const vocationalSkills = [
+  { name: 'Stitching & Embroidery', icon: <Scissors className="w-5 h-5 text-pink-500" /> },
+  { name: 'Cooking & Baking', icon: <Soup className="w-5 h-5 text-orange-500" /> },
+  { name: 'Beautician Course', icon: <Palette className="w-5 h-5 text-red-400" /> },
+  { name: 'Handicrafts', icon: <Briefcase className="w-5 h-5 text-yellow-500" /> },
+];
+
+
+export default function FinancialLearningPage() {
+  return (
+    <div className="flex min-h-screen w-full flex-col bg-gray-50/50">
+      <AppHeader />
+      <main className="flex-1 container py-8">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex items-center gap-4 mb-8">
+            <GraduationCap className="w-10 h-10 text-green-500" />
+            <div>
+              <h1 className="text-3xl font-bold">Financial Learning</h1>
+              <p className="text-muted-foreground">Empower yourself with new skills and knowledge.</p>
+            </div>
+          </div>
+
+          <Card className="mb-8 overflow-hidden">
+            <div className="bg-green-50 p-6">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-2xl">
+                  <Briefcase className="h-7 w-7 text-green-700" />
+                  Professional Skill Development
+                </CardTitle>
+                <CardDescription className="text-base">
+                  For women with a formal education, enhance your career profile with in-demand professional skills.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  {professionalSkills.map((skill) => (
+                    <div key={skill.name} className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm">
+                      {skill.icon}
+                      <p className="mt-2 text-sm font-medium">{skill.name}</p>
+                    </div>
+                  ))}
+                </div>
+                 <Button asChild>
+                  <Link href="#">Explore Professional Courses <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+              </CardContent>
+            </div>
+          </Card>
+          
+          <Card className="overflow-hidden">
+            <div className="bg-blue-50 p-6">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-2xl">
+                  <Scissors className="h-7 w-7 text-blue-700" />
+                  Vocational & Home-Based Skills
+                </CardTitle>
+                <CardDescription className="text-base">
+                  For women seeking to learn practical skills that can be used from home to generate income.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  {vocationalSkills.map((skill) => (
+                    <div key={skill.name} className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm">
+                      {skill.icon}
+                      <p className="mt-2 text-sm font-medium">{skill.name}</p>
+                    </div>
+                  ))}
+                </div>
+                <Button asChild variant="secondary" className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Link href="#">Explore Vocational Courses <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+              </CardContent>
+            </div>
+          </Card>
+
+        </div>
+      </main>
+    </div>
+  );
+}
