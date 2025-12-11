@@ -8,7 +8,6 @@ import { GlassWater, Plus, Minus, Droplet, Lightbulb, ArrowLeft, Bell } from 'lu
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { useToast } from '@/hooks/use-toast';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
@@ -17,26 +16,14 @@ const WATER_GOAL = 8; // 8 glasses a day
 export default function WaterTrackerPage() {
   const [waterCount, setWaterCount] = useState(0);
   const [reminders, setReminders] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
     if (reminders) {
-      toast({
-        title: "Reminders Enabled",
-        description: "You'll receive a notification every hour to drink water.",
-      });
       interval = setInterval(() => {
-        toast({
-          title: "💧 Time to Hydrate!",
-          description: "Don't forget to drink a glass of water to stay refreshed.",
-        });
+        // Placeholder for toast notification
+        console.log("Time to hydrate!");
       }, 3600000); // 1 hour in milliseconds
-    } else {
-       toast({
-        title: "Reminders Disabled",
-        description: "You will no longer receive hourly reminders.",
-      });
     }
 
     return () => {
@@ -44,7 +31,7 @@ export default function WaterTrackerPage() {
         clearInterval(interval);
       }
     };
-  }, [reminders, toast]);
+  }, [reminders]);
 
 
   const addGlass = () => {

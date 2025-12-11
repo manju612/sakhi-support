@@ -8,7 +8,6 @@ import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { Calendar as CalendarIcon, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
@@ -23,7 +22,6 @@ export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [events, setEvents] = useState<Event[]>([]);
   const [eventTitle, setEventTitle] = useState('');
-  const { toast } = useToast();
 
   const handleAddEvent = () => {
     if (eventTitle && date) {
@@ -34,28 +32,12 @@ export default function CalendarPage() {
       };
       setEvents([...events, newEvent]);
       setEventTitle('');
-      toast({
-        title: 'Event Added',
-        description: `"${eventTitle}" on ${format(date, 'PPP')}.`,
-      });
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Please select a date and enter an event title.',
-      });
     }
   };
 
   const handleRemoveEvent = (eventId: number) => {
     const eventToRemove = events.find(e => e.id === eventId);
     setEvents(events.filter(event => event.id !== eventId));
-    if (eventToRemove) {
-        toast({
-            title: "Event Removed",
-            description: `"${eventToRemove.title}" has been removed.`,
-        });
-    }
   };
 
   const eventsForSelectedDate = events

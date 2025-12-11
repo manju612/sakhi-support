@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AppHeader } from '@/components/header';
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@/components/ui/alert-dialog';
-import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
 
 const modules = [
@@ -57,7 +56,6 @@ const modules = [
 const WATER_GOAL = 8;
 
 export default function SakhiSupportDashboard() {
-  const { toast } = useToast();
   const [waterCount, setWaterCount] = useState(0);
 
   const addGlass = () => {
@@ -103,7 +101,7 @@ export default function SakhiSupportDashboard() {
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                     <AlertDialogAction
                       className="bg-red-600 hover:bg-red-700"
-                      onClick={() => toast({ title: "SOS Activated!", description: "Alerts have been sent to your trusted contacts."})}
+                      onClick={() => console.log("SOS Activated!")}
                     >
                       Confirm SOS
                     </AlertDialogAction>

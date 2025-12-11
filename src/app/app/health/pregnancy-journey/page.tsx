@@ -12,25 +12,18 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { addDays, differenceInWeeks, format, isValid, startOfDay } from 'date-fns';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/hooks/use-toast';
 import { pregnancyWeeks, PregnancyWeek } from '@/lib/pregnancy-weeks';
 
 export default function PregnancyJourneyPage() {
   const [lastPeriodDate, setLastPeriodDate] = useState<Date | undefined>();
   const [dueDate, setDueDate] = useState<Date | null>(null);
   const [currentWeek, setCurrentWeek] = useState<number | null>(null);
-  const { toast } = useToast();
 
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return;
     
     const today = startOfDay(new Date());
     if (date > today) {
-        toast({
-            variant: "destructive",
-            title: "Invalid Date",
-            description: "Please select a date in the past for your last menstrual period.",
-        });
         return;
     }
 
@@ -44,11 +37,6 @@ export default function PregnancyJourneyPage() {
     } else {
       setCurrentWeek(null);
     }
-    
-    toast({
-      title: "Date Updated",
-      description: `Your estimated due date is ${format(calculatedDueDate, "PPP")}.`,
-    });
   };
   
   const weekData: PregnancyWeek | undefined = useMemo(() => {

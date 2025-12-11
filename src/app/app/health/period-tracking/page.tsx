@@ -13,28 +13,16 @@ import { addDays, format, isValid } from 'date-fns';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/hooks/use-toast';
 
 export default function PeriodTrackingPage() {
   const [lastPeriodDate, setLastPeriodDate] = useState<Date | undefined>();
   const [cycleLength, setCycleLength] = useState<number>(28);
   const [nextPeriodDate, setNextPeriodDate] = useState<Date | null>(null);
-  const { toast } = useToast();
 
   const handleCalculate = () => {
     if (lastPeriodDate && cycleLength > 0) {
       const nextDate = addDays(lastPeriodDate, cycleLength);
       setNextPeriodDate(nextDate);
-      toast({
-        title: "Next Period Calculated",
-        description: `Your next period is predicted to start around ${format(nextDate, "PPP")}.`,
-      });
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Invalid Input",
-        description: "Please select a valid date and enter a cycle length.",
-      });
     }
   };
 

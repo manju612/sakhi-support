@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -9,7 +10,6 @@ import { Label } from '@/components/ui/label';
 import { Shield, Map, UserPlus, Siren, Phone, Share2, Mic, AlertTriangle, Trash2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
-import { useToast } from '@/hooks/use-toast';
 
 const initialContacts = [
   { id: 1, name: "Mom", phone: "+91 98765 43210" },
@@ -17,7 +17,6 @@ const initialContacts = [
 ];
 
 export default function WomenSafetyPage() {
-  const { toast } = useToast();
   const [isTracking, setIsTracking] = useState(false);
   const [contacts, setContacts] = useState(initialContacts);
   const [newContactName, setNewContactName] = useState('');
@@ -27,18 +26,10 @@ export default function WomenSafetyPage() {
   const handleStartTracking = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsTracking(true);
-    toast({
-      title: "Trip Started",
-      description: "We are now monitoring your trip. Stay safe!",
-    });
   };
   
   const handleStopTracking = () => {
     setIsTracking(false);
-    toast({
-      title: "Trip Ended",
-      description: "Your trip tracking has been stopped.",
-    });
   };
 
   const handleAddContact = () => {
@@ -49,31 +40,15 @@ export default function WomenSafetyPage() {
         phone: newContactPhone,
       };
       setContacts([...contacts, newContact]);
-      toast({
-        title: "Contact Added",
-        description: `${newContactName} has been added to your trusted contacts.`,
-      });
       setNewContactName('');
       setNewContactPhone('');
       setIsAddContactOpen(false);
-    } else {
-       toast({
-        variant: "destructive",
-        title: "Incomplete Details",
-        description: "Please enter both name and phone number.",
-      });
     }
   };
 
   const handleRemoveContact = (contactId: number) => {
     const contactToRemove = contacts.find(c => c.id === contactId);
     setContacts(contacts.filter(c => c.id !== contactId));
-    if(contactToRemove) {
-      toast({
-        title: "Contact Removed",
-        description: `${contactToRemove.name} has been removed from your trusted contacts.`,
-      });
-    }
   };
 
   return (
@@ -109,7 +84,7 @@ export default function WomenSafetyPage() {
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                     <AlertDialogAction
                       className="bg-red-600 hover:bg-red-700"
-                      onClick={() => toast({ title: "SOS Activated!", description: "Alerts have been sent to your trusted contacts and authorities."})}
+                      onClick={() => console.log("SOS Activated!")}
                     >
                       Confirm SOS
                     </AlertDialogAction>
