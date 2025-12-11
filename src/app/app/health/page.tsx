@@ -11,7 +11,7 @@ const healthCategories = [
     title: "Period Tracking",
     description: "Track your cycle and get personalized insights.",
     icon: <Droplets className="w-8 h-8" />,
-    href: "#",
+    href: "/app/health/period-tracking",
     color: "text-pink-500",
     bgColor: "bg-pink-50"
   },
@@ -19,7 +19,7 @@ const healthCategories = [
     title: "Pregnancy Journey",
     description: "Follow your baby's growth week by week.",
     icon: <Baby className="w-8 h-8" />,
-    href: "#",
+    href: "/app/health/pregnancy-journey",
     color: "text-blue-500",
     bgColor: "bg-blue-50"
   },
@@ -27,7 +27,7 @@ const healthCategories = [
     title: "Beauty Tips",
     description: "Discover natural beauty and skincare secrets.",
     icon: <Sparkles className="w-8 h-8" />,
-    href: "#",
+    href: "/app/health/beauty-tips",
     color: "text-purple-500",
     bgColor: "bg-purple-50"
   }
