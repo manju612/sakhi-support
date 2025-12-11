@@ -4,7 +4,7 @@
 import { AppHeader } from '@/components/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight, TrendingUp, Store, BookOpen, HeartPulse } from 'lucide-react';
+import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight, TrendingUp, Store, BookOpen, Laptop } from 'lucide-react';
 import Link from 'next/link';
 
 const professionalSkills = [
@@ -12,7 +12,7 @@ const professionalSkills = [
   { name: 'Self Development', icon: <TrendingUp className="w-5 h-5 text-purple-500" />, href: "/app/finance/self-development" },
   { name: 'Marketing & Online Business', icon: <Store className="w-5 h-5 text-green-500" />, href: "/app/finance/marketing" },
   { name: 'Teaching & Learning', icon: <BookOpen className="w-5 h-5 text-red-500" />, href: "/app/finance/teaching" },
-  { name: 'Health & Wellness', icon: <HeartPulse className="w-5 h-5 text-indigo-500" />, href: "#" },
+  { name: 'Freelancing & Online Service Skills', icon: <Laptop className="w-5 h-5 text-indigo-500" />, href: "/app/finance/freelancing" },
 ];
 
 const vocationalSkills = [
