@@ -27,7 +27,7 @@ export default function LoginPage() {
               <Input id="password" type="password" />
             </div>
             <Button asChild className="w-full">
-              <Link href="/app">Sign In</Link>
+              <Link href="/">Sign In</Link>
             </Button>
           </CardContent>
         </Card>

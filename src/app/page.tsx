@@ -1,150 +1,179 @@
 
+"use client";
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { Shield, Bot, GraduationCap, HeartPulse, Users, HandHeart, ArrowRight } from 'lucide-react';
+import { Shield, Bot, GraduationCap, HeartPulse, Users, AlertTriangle, BookOpen, Bell, GlassWater, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Logo } from '@/components/logo';
+import { AppHeader } from '@/components/header';
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
+import { Progress } from '@/components/ui/progress';
 
-const features = [
+const modules = [
   {
     title: "Women Safety",
-    description: "SOS alerts, travel monitoring, and trusted contacts to keep you safe.",
-    icon: <Shield className="w-8 h-8 text-red-500" />,
+    description: "SOS, travel companion, and safety alerts.",
+    icon: <Shield className="w-8 h-8" />,
+    href: "/app/safety",
+    color: "text-red-500",
+    bgColor: "bg-red-50"
   },
   {
     title: "AI Mental Health Support",
-    description: "An empathetic AI companion for your emotional well-being.",
-    icon: <Bot className="w-8 h-8 text-blue-500" />,
+    description: "AI chatbot, mood tracking, and mindfulness.",
+    icon: <Bot className="w-8 h-8" />,
+    href: "/app/mental-health",
+    color: "text-blue-500",
+    bgColor: "bg-blue-50"
   },
   {
     title: "Financial Learning",
-    description: "Empower yourself with professional and vocational skills.",
-    icon: <GraduationCap className="w-8 h-8 text-green-500" />,
+    description: "Online classes and skill development.",
+    icon: <GraduationCap className="w-8 h-8" />,
+    href: "/app/finance",
+    color: "text-green-500",
+    bgColor: "bg-green-50"
   },
   {
     title: "Health Assistant",
-    description: "Track your cycle, pregnancy, and daily wellness goals.",
-    icon: <HeartPulse className="w-8 h-8 text-pink-500" />,
+    description: "Period and pregnancy tracking.",
+    icon: <HeartPulse className="w-8 h-8" />,
+    href: "/app/health",
+    color: "text-pink-500",
+    bgColor: "bg-pink-50"
   },
   {
-    title: "Community Hub",
-    description: "Connect, share, and learn with a supportive community.",
-    icon: <Users className="w-8 h-8 text-purple-500" />,
-  },
+    title: "Community Learning",
+    description: "Share skills, tips, and experiences.",
+    icon: <Users className="w-8 h-8" />,
+    href: "/app/community",
+    color: "text-purple-500",
+    bgColor: "bg-purple-50"
+  }
 ];
 
+const WATER_GOAL = 8;
 
-export default function LandingPage() {
+export default function SakhiSupportDashboard() {
+  const { toast } = useToast();
+  const [waterCount, setWaterCount] = useState(0);
+
+  const addGlass = () => {
+    if (waterCount < 20) {
+        setWaterCount(waterCount + 1);
+    }
+  };
+
+  const removeGlass = () => {
+    if (waterCount > 0) {
+      setWaterCount(waterCount - 1);
+    }
+  };
+
+  const progress = (waterCount / WATER_GOAL) * 100;
+
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50/50 text-foreground">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
-        <div className="container flex h-16 items-center justify-between">
-          <Logo />
-          <nav className="hidden items-center gap-4 md:flex">
-            <Link href="#features" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-              Features
-            </Link>
-             <Link href="#about" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-              About
-            </Link>
-          </nav>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" asChild>
-              <Link href="/login">Log In</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/signup">Sign Up</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+    <div className="flex min-h-screen w-full flex-col bg-gray-50/50">
+      <AppHeader />
+      <main className="flex-1 container py-8">
+        <div className="mx-auto max-w-5xl">
 
-      {/* Main Content */}
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="py-20 md:py-32 bg-background">
-          <div className="container text-center">
-            <div className="mx-auto max-w-3xl">
-              <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
-                Your Trusted Companion for a Safer, Healthier Life.
-              </h1>
-              <p className="mt-6 text-lg text-muted-foreground">
-                SakhiSupport is an all-in-one platform providing women with tools for safety, mental wellness, skill development, and community support.
-              </p>
-              <div className="mt-8 flex justify-center gap-4">
-                <Button size="lg" asChild>
-                  <Link href="/signup">
-                    Get Started Free <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                   <Link href="#features">Learn More</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section id="features" className="py-20 md:py-28">
-          <div className="container">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Everything You Need to Thrive</h2>
-              <p className="mt-4 text-muted-foreground">
-                From personal safety to professional growth, SakhiSupport is here for you every step of the way.
-              </p>
-            </div>
-            <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature) => (
-                <Card key={feature.title} className="text-center">
-                  <CardHeader>
-                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                        {feature.icon}
+          <Card className="mb-8 bg-primary/10 border-primary/20">
+            <CardHeader>
+              <CardTitle>Welcome to SakhiSupport</CardTitle>
+              <CardDescription>Your trusted companion for safety, health, and growth.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col sm:flex-row items-center gap-4">
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button size="lg" className="bg-red-600 hover:bg-red-700 w-full sm:w-auto">
+                    <AlertTriangle className="mr-2 h-5 w-5" /> Quick Emergency
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Activate SOS?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This will immediately send an alert with your current location to your trusted contacts.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      className="bg-red-600 hover:bg-red-700"
+                      onClick={() => toast({ title: "SOS Activated!", description: "Alerts have been sent to your trusted contacts."})}
+                    >
+                      Confirm SOS
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <p className="text-sm text-muted-foreground">Press in case of an emergency to alert your trusted contacts.</p>
+            </CardContent>
+          </Card>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {modules.map((module) => (
+              <Link href={module.href} key={module.title} className="block">
+                <Card className="h-full hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1">
+                  <CardHeader className="flex flex-row items-center gap-4">
+                    <div className={`p-3 rounded-full ${module.bgColor} ${module.color}`}>
+                      {module.icon}
                     </div>
-                    <CardTitle className="mt-4">{feature.title}</CardTitle>
+                    <div className="grid gap-1">
+                      <CardTitle>{module.title}</CardTitle>
+                    </div>
                   </CardHeader>
                   <CardContent>
-                    <CardDescription>{feature.description}</CardDescription>
+                    <CardDescription>{module.description}</CardDescription>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
+              </Link>
+            ))}
           </div>
-        </section>
-        
-        {/* Call to Action Section */}
-        <section id="about" className="py-20 bg-background">
-            <div className="container text-center">
-                 <div className="mx-auto max-w-3xl">
-                    <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Ready to Join a Community of Empowerment?</h2>
-                    <p className="mt-4 text-muted-foreground">
-                        Create your free account today and start your journey towards a safer, healthier, and more empowered life with SakhiSupport.
-                    </p>
-                    <div className="mt-8">
-                        <Button size="lg" asChild>
-                            <Link href="/signup">
-                                Sign Up Now <ArrowRight className="ml-2 h-5 w-5" />
-                            </Link>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" /> Daily Tip</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm">Practice deep breathing for 5 minutes today to reduce stress and improve focus.</p>
+              </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <GlassWater className="h-5 w-5 text-cyan-500" /> Water Reminder
+                        </div>
+                        <Link href="/app/health/water-tracker" className="text-sm text-primary hover:underline">
+                            View Tracker
+                        </Link>
+                    </CardTitle>
+                </CardHeader>
+                <CardContent>
+                     <div className="text-center mb-4">
+                      <p className="text-4xl font-bold text-cyan-700">{waterCount}<span className="text-lg text-muted-foreground">/{WATER_GOAL}</span></p>
+                      <p className="text-xs text-muted-foreground">glasses</p>
+                    </div>
+                    <Progress value={progress} className="h-2 [&>div]:bg-cyan-500 mb-4" />
+                    <div className="flex items-center gap-4 justify-center">
+                        <Button size="icon" variant="outline" onClick={removeGlass} disabled={waterCount === 0}>
+                            <Minus className="h-5 w-5"/>
+                        </Button>
+                         <Button size="icon" variant="outline" onClick={addGlass}>
+                            <Plus className="h-5 w-5"/>
                         </Button>
                     </div>
-                </div>
-            </div>
-        </section>
-      </main>
-      
-      {/* Footer */}
-      <footer className="border-t">
-        <div className="container flex flex-col items-center justify-between gap-4 py-8 md:flex-row">
-            <div className="flex items-center gap-2">
-                <HandHeart className="h-6 w-6 text-primary" />
-                <span className="font-bold">SakhiSupport</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-                © {new Date().getFullYear()} SakhiSupport. All rights reserved.
-            </p>
+                </CardContent>
+            </Card>
+          </div>
+
         </div>
-      </footer>
+      </main>
     </div>
   );
 }

@@ -27,7 +27,7 @@ export default function SignupPage() {
               <Input id="password" type="password" />
             </div>
             <Button asChild className="w-full">
-              <Link href="/app">Create account</Link>
+              <Link href="/">Create account</Link>
             </Button>
           </CardContent>
         </Card>
