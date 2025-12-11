@@ -4,7 +4,7 @@
 import { AppHeader } from '@/components/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight, TrendingUp, Store, BookOpen, Laptop } from 'lucide-react';
+import { GraduationCap, Briefcase, Scissors, Soup, Palette, ArrowRight, TrendingUp, Store, BookOpen, Laptop, Hand } from 'lucide-react';
 import Link from 'next/link';
 
 const professionalSkills = [
@@ -19,7 +19,7 @@ const vocationalSkills = [
   { name: 'Stitching & Embroidery', icon: <Scissors className="w-5 h-5 text-pink-500" />, href: "/app/finance/stitching" },
   { name: 'Cooking & Baking', icon: <Soup className="w-5 h-5 text-orange-500" />, href: "/app/finance/cooking" },
   { name: 'Beautician Course', icon: <Palette className="w-5 h-5 text-red-400" />, href: "/app/finance/beautician" },
-  { name: 'Handicrafts', icon: <Briefcase className="w-5 h-5 text-yellow-500" />, href: "#" },
+  { name: 'Handicrafts', icon: <Hand className="w-5 h-5 text-yellow-500" />, href: "/app/finance/handicrafts" },
 ];
 
 
@@ -89,7 +89,7 @@ export default function FinancialLearningPage() {
                   ))}
                 </div>
                 <Button asChild variant="secondary" className="bg-blue-600 text-white hover:bg-blue-700">
-                  <Link href="#">Explore Vocational Courses <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/app/finance/vocational-courses">Explore Vocational Courses <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </div>
