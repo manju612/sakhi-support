@@ -42,7 +42,7 @@ const communityCategories = [
     title: "Control Mental Stress",
     description: "Find support and strategies for managing stress and anxiety.",
     icon: <BrainCircuit className="w-8 h-8" />,
-    href: "#",
+    href: "/app/mental-health",
     color: "text-blue-500",
     bgColor: "bg-blue-50"
   }
