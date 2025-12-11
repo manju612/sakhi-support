@@ -16,10 +16,10 @@ const professionalSkills = [
 ];
 
 const vocationalSkills = [
-  { name: 'Stitching & Embroidery', icon: <Scissors className="w-5 h-5 text-pink-500" /> },
-  { name: 'Cooking & Baking', icon: <Soup className="w-5 h-5 text-orange-500" /> },
-  { name: 'Beautician Course', icon: <Palette className="w-5 h-5 text-red-400" /> },
-  { name: 'Handicrafts', icon: <Briefcase className="w-5 h-5 text-yellow-500" /> },
+  { name: 'Stitching & Embroidery', icon: <Scissors className="w-5 h-5 text-pink-500" />, href: "/app/finance/stitching" },
+  { name: 'Cooking & Baking', icon: <Soup className="w-5 h-5 text-orange-500" />, href: "#" },
+  { name: 'Beautician Course', icon: <Palette className="w-5 h-5 text-red-400" />, href: "#" },
+  { name: 'Handicrafts', icon: <Briefcase className="w-5 h-5 text-yellow-500" />, href: "#" },
 ];
 
 
@@ -80,10 +80,12 @@ export default function FinancialLearningPage() {
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                   {vocationalSkills.map((skill) => (
-                    <div key={skill.name} className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm">
-                      {skill.icon}
-                      <p className="mt-2 text-sm font-medium">{skill.name}</p>
-                    </div>
+                     <Link href={skill.href || '#'} key={skill.name}>
+                      <div className="flex flex-col items-center text-center p-3 bg-white rounded-lg shadow-sm h-full justify-center cursor-pointer hover:shadow-md transition-shadow">
+                        {skill.icon}
+                        <p className="mt-2 text-sm font-medium">{skill.name}</p>
+                      </div>
+                    </Link>
                   ))}
                 </div>
                 <Button asChild variant="secondary" className="bg-blue-600 text-white hover:bg-blue-700">
