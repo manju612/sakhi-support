@@ -1,12 +1,43 @@
 
 "use client";
 
+import { useState } from 'react';
 import { AppHeader } from '@/components/header';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Droplets, Lightbulb, Shield, Leaf, ArrowLeft } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Droplets, Lightbulb, Shield, Leaf, ArrowLeft, Calendar as CalendarIcon } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { addDays, format, isValid } from 'date-fns';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export default function PeriodTrackingPage() {
+  const [lastPeriodDate, setLastPeriodDate] = useState<Date | undefined>();
+  const [cycleLength, setCycleLength] = useState<number>(28);
+  const [nextPeriodDate, setNextPeriodDate] = useState<Date | null>(null);
+  const { toast } = useToast();
+
+  const handleCalculate = () => {
+    if (lastPeriodDate && cycleLength > 0) {
+      const nextDate = addDays(lastPeriodDate, cycleLength);
+      setNextPeriodDate(nextDate);
+      toast({
+        title: "Next Period Calculated",
+        description: `Your next period is predicted to start around ${format(nextDate, "PPP")}.`,
+      });
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Invalid Input",
+        description: "Please select a valid date and enter a cycle length.",
+      });
+    }
+  };
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-pink-50/30">
       <AppHeader />
@@ -26,6 +57,65 @@ export default function PeriodTrackingPage() {
           </div>
 
           <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <CalendarIcon className="text-pink-600" /> Cycle Tracker
+                </CardTitle>
+                <CardDescription>Log your cycle to predict your next period.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-6">
+                  <div className="grid gap-2">
+                    <Label htmlFor="last-period-date">Last Period Start Date</Label>
+                     <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant={"outline"}
+                          className={cn(
+                            "w-full justify-start text-left font-normal",
+                            !lastPeriodDate && "text-muted-foreground"
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {lastPeriodDate ? format(lastPeriodDate, "PPP") : <span>Pick a date</span>}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0">
+                        <Calendar
+                          mode="single"
+                          selected={lastPeriodDate}
+                          onSelect={setLastPeriodDate}
+                          initialFocus
+                          disabled={(date) => date > new Date()}
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="cycle-length">Average Cycle Length (days)</Label>
+                    <Input
+                      id="cycle-length"
+                      type="number"
+                      value={cycleLength}
+                      onChange={(e) => setCycleLength(parseInt(e.target.value, 10))}
+                      placeholder="e.g., 28"
+                    />
+                  </div>
+                  <Button onClick={handleCalculate}>Calculate Next Period</Button>
+                </div>
+                {nextPeriodDate && (
+                  <div className="mt-6 p-4 bg-pink-100/50 border border-pink-200 rounded-lg text-center">
+                    <p className="text-sm text-muted-foreground">Your next period is predicted to start on:</p>
+                    <p className="text-xl font-bold text-pink-700">{format(nextPeriodDate, "MMMM do, yyyy")}</p>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      This is an estimate. Cycle lengths can vary. Consistent tracking improves accuracy.
+                    </p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
