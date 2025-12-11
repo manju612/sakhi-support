@@ -1,12 +1,15 @@
+
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { Shield, Bot, GraduationCap, HeartPulse, Users, AlertTriangle, BookOpen, Bell } from 'lucide-react';
+import { Shield, Bot, GraduationCap, HeartPulse, Users, AlertTriangle, BookOpen, Bell, GlassWater, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AppHeader } from '@/components/header';
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
+import { Progress } from '@/components/ui/progress';
 
 const modules = [
   {
@@ -51,8 +54,25 @@ const modules = [
   }
 ];
 
+const WATER_GOAL = 8;
+
 export default function SakhiSupportDashboard() {
   const { toast } = useToast();
+  const [waterCount, setWaterCount] = useState(0);
+
+  const addGlass = () => {
+    if (waterCount < 20) {
+        setWaterCount(waterCount + 1);
+    }
+  };
+
+  const removeGlass = () => {
+    if (waterCount > 0) {
+      setWaterCount(waterCount - 1);
+    }
+  };
+
+  const progress = (waterCount / WATER_GOAL) * 100;
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-gray-50/50">
@@ -124,12 +144,31 @@ export default function SakhiSupportDashboard() {
               </CardContent>
             </Card>
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Bell className="h-5 w-5 text-primary" /> Reminders</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">No active reminders.</p>
-              </CardContent>
+                <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <GlassWater className="h-5 w-5 text-cyan-500" /> Water Reminder
+                        </div>
+                        <Link href="/app/health/water-tracker" className="text-sm text-primary hover:underline">
+                            View Tracker
+                        </Link>
+                    </CardTitle>
+                </CardHeader>
+                <CardContent>
+                     <div className="text-center mb-4">
+                      <p className="text-4xl font-bold text-cyan-700">{waterCount}<span className="text-lg text-muted-foreground">/{WATER_GOAL}</span></p>
+                      <p className="text-xs text-muted-foreground">glasses</p>
+                    </div>
+                    <Progress value={progress} className="h-2 [&>div]:bg-cyan-500 mb-4" />
+                    <div className="flex items-center gap-4 justify-center">
+                        <Button size="icon" variant="outline" onClick={removeGlass} disabled={waterCount === 0}>
+                            <Minus className="h-5 w-5"/>
+                        </Button>
+                         <Button size="icon" variant="outline" onClick={addGlass}>
+                            <Plus className="h-5 w-5"/>
+                        </Button>
+                    </div>
+                </CardContent>
             </Card>
           </div>
 
