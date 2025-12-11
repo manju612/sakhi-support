@@ -49,7 +49,7 @@ const modules = [
   }
 ];
 
-export default function SakhiSuppourtDashboard() {
+export default function SakhiSupportDashboard() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-gray-50/50">
       <AppHeader />
@@ -58,7 +58,7 @@ export default function SakhiSuppourtDashboard() {
 
           <Card className="mb-8 bg-primary/10 border-primary/20">
             <CardHeader>
-              <CardTitle>Welcome to SakhiSuppourt</CardTitle>
+              <CardTitle>Welcome to SakhiSupport</CardTitle>
               <CardDescription>Your trusted companion for safety, health, and growth.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col sm:flex-row items-center gap-4">
